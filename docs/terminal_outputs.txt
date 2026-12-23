@@ -2269,3 +2269,1322 @@ saved gallery -> imagine_out/adv_c_qwen2.5-0.5b_grid3_spatial2_test_ood_imaginat
 
 STEP 8-ADVANCED-C OK
 PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+# on 18-12-2026
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> # Run this once per PowerShell session from IMAGINE_VISUAL_COT\
+>> $env:PYTHONPATH = "lib"
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> python dataset\imagine_build_spatial_v2.py --n_train 40000 --n_val 3000 --n_test 3000 --n_ood 2000 --step_images
+>> python dataset\imagine_audit_data.py imagine_cache\spatial_cot_v2\val.json
+
+========================================================================
+building spatial_cot_v2 (leak-free)
+========================================================================
+  train: 2000/40000
+  train: 4000/40000
+  train: 6000/40000
+  train: 8000/40000
+  train: 10000/40000
+  train: 12000/40000
+  train: 14000/40000
+  train: 16000/40000
+  train: 18000/40000
+  train: 20000/40000
+  train: 22000/40000
+  train: 24000/40000
+  train: 26000/40000
+  train: 28000/40000
+  train: 30000/40000
+  train: 32000/40000
+  train: 34000/40000
+  train: 36000/40000
+  train: 38000/40000
+  train: 40000/40000
+[train] 40000 items | families {'grid_walk': 7878, 'fit_ball_box': 5957, 'rel_see': 3978, 'spatial_grid': 6078, 'mark_see': 3295, 'fit_rect': 4088, 'triangle': 4010, 'count_see': 4716}
+  val: 2000/3000
+[val] 3000 items | families {'spatial_grid': 455, 'triangle': 289, 'grid_walk': 591, 'fit_ball_box': 455, 'rel_see': 294, 'count_see': 347, 'fit_rect': 317, 'mark_see': 252}
+  test: 2000/3000
+[test] 3000 items | families {'spatial_grid': 497, 'fit_ball_box': 446, 'rel_see': 288, 'grid_walk': 560, 'count_see': 370, 'mark_see': 218, 'triangle': 318, 'fit_rect': 303}
+  test_ood: 2000/2000
+[test_ood] 2000 items | families {'fit_rect': 404, 'spatial_grid': 291, 'fit_ball_box': 490, 'triangle': 327, 'grid_walk': 488}
+
+========================================================================
+SELF-AUDIT of val.json  (n=3000)
+========================================================================
+[OK   ] count_see          n=  347 choices~4.0 track=see
+[OK   ] fit_ball_box       n=  455 choices~2.0 track=imagine
+          . note: image alone predicts 78% from 'orange-pixels': the sketch encodes the geometry to scale (expected for 'imagine' sketches; check it is geometry, not a verdict label)
+[OK   ] fit_rect           n=  317 choices~2.0 track=imagine
+          . note: image alone predicts 75% from 'blue-pixels': the sketch encodes the geometry to scale (expected for 'imagine' sketches; check it is geometry, not a verdict label)
+[OK   ] grid_walk          n=  591 choices~4.0 track=imagine
+[OK   ] mark_see           n=  252 choices~3.5 track=see
+[OK   ] rel_see            n=  294 choices~2.0 track=see
+[OK   ] spatial_grid       n=  455 choices~4.0 track=imagine
+[OK   ] triangle           n=  289 choices~2.0 track=imagine
+          . note: image alone predicts 99% from 'ink': the sketch encodes the geometry to scale (expected for 'imagine' sketches; check it is geometry, not a verdict label)
+
+=> 0 of 8 families flagged  (clean under these attackers; still eyeball some images)
+
+saved under imagine_cache/spatial_cot_v2
+BUILD V2 OK
+
+========================================================================
+imagine_cache\spatial_cot_v2\val.json  (n=3000)
+========================================================================
+[OK   ] count_see          n=  347 choices~4.0 track=see
+[OK   ] fit_ball_box       n=  455 choices~2.0 track=imagine
+          . note: image alone predicts 78% from 'orange-pixels': the sketch encodes the geometry to scale (expected for 'imagine' sketches; check it is geometry, not a verdict label)
+[OK   ] fit_rect           n=  317 choices~2.0 track=imagine
+          . note: image alone predicts 75% from 'blue-pixels': the sketch encodes the geometry to scale (expected for 'imagine' sketches; check it is geometry, not a verdict label)
+[OK   ] grid_walk          n=  591 choices~4.0 track=imagine
+[OK   ] mark_see           n=  252 choices~3.5 track=see
+[OK   ] rel_see            n=  294 choices~2.0 track=see
+[OK   ] spatial_grid       n=  455 choices~4.0 track=imagine
+[OK   ] triangle           n=  289 choices~2.0 track=imagine
+          . note: image alone predicts 99% from 'ink': the sketch encodes the geometry to scale (expected for 'imagine' sketches; check it is geometry, not a verdict label)
+
+=> 0 of 8 families flagged  (clean under these attackers; still eyeball some images)
+AUDIT OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> python experiments\track2_advanced\imagine_step8_gate.py --vis grid --grid 3 --data
+ spatial2 --track imagine
+
+========================================================================
+G1: load frozen Phase A + Phase B models
+========================================================================
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-18 23:07:57.545819: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 23:08:03.657462: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_gate.py:37: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt"); reader = VisualReader(ckA["d_v"], ckA["n_tok"], d_model, ckA["emb_rms"]).to(dev); reader.load_state_dict(ckA["reader"])      
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_gate.py:38: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckB = torch.load(f"{srcB}/head.pt"); head = VisualImaginationHead(d_model, ckB["d_v"], ckB["n_tok"]).to(dev); head.load_state_dict(ckB["head"])
+[data] spatial_cot_v2[train] 6000 items
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [spatial2_train6000]: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 188/188 [01:36<00:00,  1.95it/s]
+[data] track filter 'imagine': 4209 items
+empirical gate positive rate (own beats const): 72.2% (n=4209)
+
+========================================================================
+G2: train empirical gate
+========================================================================
+
+========================================================================
+G3: evaluate gated imagination on test
+========================================================================
+[data] spatial_cot_v2[test] 2000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_test2000]
+[data] track filter 'imagine': 1409 items
+
+=== test (gated) (n=1409; chance: acc=37.4% CE=1.041) ===
+  oracle        acc= 97.3%   CE=0.1001
+  own           acc= 96.7%   CE=0.1247
+  gated_own     acc= 96.5%   CE=0.1260
+  const         acc= 96.5%   CE=0.1248
+  gated_own vs blank (const - gated_own)               CE -0.0013 [-0.0108,+0.0084] | acc +0.07 [-0.21,+0.35] pts -> not distinguishable from 0
+  gated_own vs raw own (own - gated_own)               CE -0.0013 [-0.0070,+0.0047] | acc -0.14 [-0.35,+0.00] pts -> not distinguishable from 0
+  -- accuracy by family (columns: oracle | own | gated_own | const)
+     fit_ball_box     n=  301  100.0%   100.0%   100.0%   100.0%
+     fit_rect         n=  197  100.0%   100.0%   100.0%   100.0%
+     grid_walk        n=  382   90.1%    90.1%    90.1%    90.1%
+     spatial_grid     n=  326  100.0%   100.0%   100.0%   100.0%
+     triangle         n=  203  100.0%    95.6%    94.6%    94.1%
+
+========================================================================
+G3: evaluate gated imagination on test_ood
+========================================================================
+[data] spatial_cot_v2[test_ood] 2000 items
+[data] CLIP features cache hit [spatial2_test_ood2000]
+[data] track filter 'imagine': 2000 items
+
+=== test_ood (gated) (n=2000; chance: acc=40.3% CE=0.963) ===
+  oracle        acc= 93.7%   CE=0.2097
+  own           acc= 85.9%   CE=0.9331
+  gated_own     acc= 85.7%   CE=0.8585
+  const         acc= 85.3%   CE=0.7806
+  gated_own vs blank (const - gated_own)               CE -0.0779 [-0.1128,-0.0401] | acc +0.35 [-0.05,+0.80] pts -> OPPOSITE
+  gated_own vs raw own (own - gated_own)               CE +0.0747 [+0.0546,+0.0939] | acc -0.25 [-0.50,+0.00] pts -> SUPPORTED
+  -- accuracy by family (columns: oracle | own | gated_own | const)
+     fit_ball_box     n=  490   99.2%    99.2%    98.6%    97.6%
+     fit_rect         n=  404   99.3%    99.0%    99.0%    99.3%
+     grid_walk        n=  488   77.5%    76.8%    76.6%    75.8%
+     spatial_grid     n=  291   99.0%    99.0%    99.0%    98.6%
+     triangle         n=  327   98.2%    51.7%    51.4%    52.0%
+saved imagine_ckpt/adv_gate_qwen2.5-0.5b_grid3_spatial2_imagine/gate.pt
+STEP 8-GATE OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> python experiments\track2_advanced\imagine_step8_multistep_walk.py --grid 3 --n_train 3000 --n_test 500 --epochs 5
+
+========================================================================
+W1: load grid_walk step images + frozen Phase A/B models
+========================================================================
+[data] spatial_cot_v2[train] 40000 items
+2026-12-18 23:19:33.556922: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 23:19:35.921080: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [walk_train3000]: 100%|██████████████████████████████████████████████████████████████████████████████████████████████| 469/469 [03:33<00:00,  2.19it/s]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_multistep_walk.py:45: FutureWarning: You areusing `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt"); reader = VisualReader(ckA["d_v"], ckA["n_tok"], d_model, ckA["emb_rms"]).to(dev); reader.load_state_dict(ckA["reader"])      
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_multistep_walk.py:46: FutureWarning: You areusing `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckB = torch.load(f"{srcB}/head.pt"); head = VisualImaginationHead(d_model, ckB["d_v"], ckB["n_tok"]).to(dev); head.load_state_dict(ckB["head"])
+walk train items: 3000 | StepUpdater params: 15.4M
+
+========================================================================
+W2: train recurrent StepUpdater (teacher-forced + scheduled rollout + anti-collapse)
+========================================================================
+epoch 1/5: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 187/187 [00:11<00:00, 16.38it/s, cos=0.999, feat=0.014] 
+epoch 2/5: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 187/187 [00:10<00:00, 17.68it/s, cos=0.999, feat=0.016] 
+epoch 3/5: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 187/187 [00:09<00:00, 18.77it/s, cos=0.999, feat=0.011] 
+epoch 4/5: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 187/187 [00:10<00:00, 18.62it/s, cos=0.996, feat=0.036] 
+epoch 5/5: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 187/187 [00:10<00:00, 18.68it/s, cos=0.996, feat=0.067] 
+
+========================================================================
+W3: evaluate multi-step grid_walk on test
+========================================================================
+[data] spatial_cot_v2[test] 3000 items
+CLIP features [walk_test500]: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 79/79 [00:28<00:00,  2.73it/s]
+
+=== test grid_walk (n=500; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 90.2%   CE=0.3763
+  own_chain     acc= 90.2%   CE=0.3761
+  own_shuffled  acc= 90.0%   CE=0.3749
+  const         acc= 89.8%   CE=0.3652
+  own_chain vs blank       (const - own_chain)         CE -0.0109 [-0.0262,+0.0035] | acc +0.40 [-0.60,+1.40] pts -> not distinguishable from 0
+  own_chain example-spec   (shuf - own_chain)          CE -0.0013 [-0.0033,+0.0008] | acc +0.20 [+0.00,+0.60] pts -> not distinguishable from 0
+  oracle_final vs blank    (const - oracle_final)      CE -0.0111 [-0.0277,+0.0046] | acc +0.40 [-0.60,+1.40] pts -> not distinguishable from 0
+
+========================================================================
+W3: evaluate multi-step grid_walk on test_ood
+========================================================================
+[data] spatial_cot_v2[test_ood] 2000 items
+CLIP features [walk_test_ood488]: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 170/170 [01:08<00:00,  2.49it/s] 
+
+=== test_ood grid_walk (n=488; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 76.8%   CE=0.7416
+  own_chain     acc= 76.6%   CE=0.7292
+  own_shuffled  acc= 76.8%   CE=0.7290
+  const         acc= 75.8%   CE=0.6825
+  own_chain vs blank       (const - own_chain)         CE -0.0467 [-0.0660,-0.0281] | acc +0.82 [-0.20,+2.05] pts -> OPPOSITE
+  own_chain example-spec   (shuf - own_chain)          CE -0.0002 [-0.0029,+0.0026] | acc -0.20 [-0.61,+0.00] pts -> not distinguishable from 0
+  oracle_final vs blank    (const - oracle_final)      CE -0.0591 [-0.0812,-0.0377] | acc +1.02 [-0.20,+2.25] pts -> OPPOSITE
+saved imagine_ckpt/adv_walk_qwen2.5-0.5b_grid3/updater.pt
+STEP 8-MULTISTEP-WALK OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+
+
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> python experiments\track2_advanced\imagine_step8_advanced_a0.py --vis grid --grid 7
+>> python experiments\track2_advanced\imagine_step8_advanced_a.py --data spatial2 --vis grid --grid 7 --n_train 20000 --n_val 2000 --epochs 4
+>> python experiments\track2_advanced\imagine_step8_advanced_a_eval.py --data spatial2 --vis grid --grid 7 --split test_ood --n 2000
+
+========================================================================
+A0-1: COCO captions + CLIP features
+========================================================================
+[data] COCO cache hit: 20000 images
+2026-12-18 23:30:37.045089: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 23:30:40.634005: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [coco20000]: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 625/625 [05:36<00:00,  1.86it/s]
+images: 20000 (train 19500, val 500) | visual tokens per image: 49 x 768
+
+========================================================================
+A0-2: frozen LLM + trainable reader
+========================================================================
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+example: A bicycle replica with a clock as the front wheel.
+
+========================================================================
+A0-3: BEFORE training
+========================================================================
+                                                                                                                                                                      
+=== before: caption CE on 500 held-out COCO images ===  true=3.944 | wrong=3.944 | blank=3.726
+  true image beats WRONG image     CE gap -0.000 [-0.018,+0.016] -> not distinguishable from 0
+  true image beats BLANK tokens    CE gap -0.218 [-0.236,-0.199] -> not distinguishable from 0
+
+========================================================================
+A0-4: training the reader (LLM frozen)
+========================================================================
+epoch 1/2: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 1218/1218 [07:07<00:00,  2.85it/s, loss=2.467]
+                                                                                                                                                                      
+=== epoch 1: caption CE on 500 held-out COCO images ===  true=2.404 | wrong=3.464 | blank=2.934
+  true image beats WRONG image     CE gap +1.059 [+1.019,+1.100] -> SUPPORTED
+  true image beats BLANK tokens    CE gap +0.530 [+0.505,+0.554] -> SUPPORTED
+epoch 2/2: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 1218/1218 [07:11<00:00,  2.82it/s, loss=2.377]
+                                                                                                                                                                      
+=== epoch 2: caption CE on 500 held-out COCO images ===  true=2.340 | wrong=3.537 | blank=2.917
+  true image beats WRONG image     CE gap +1.197 [+1.155,+1.239] -> SUPPORTED
+  true image beats BLANK tokens    CE gap +0.577 [+0.552,+0.603] -> SUPPORTED
+
+A0 PASSED: the LLM now uses visual tokens (caption loss depends on the image). Re-run imagine_step8_advanced_a.py -> it loads this reader.
+saved imagine_ckpt/adv_a0_qwen2.5-0.5b_grid7/reader.pt
+STEP 8-ADVANCED-A0 OK
+
+========================================================================
+A1: data  (spatial2, vis=grid)
+========================================================================
+[data] spatial_cot_v2[train] 20000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_train20000]
+[data] spatial_cot_v2[val] 2000 items
+[data] CLIP features cache hit [spatial2_validation2000]
+train 20000 | val 2000 | visual tokens per question: 49 x 768
+
+========================================================================
+A2: model
+========================================================================
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-18 23:51:37.833470: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 23:51:41.040062: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_advanced_a.py:40: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  if os.path.exists(init) and not a.no_init: reader.load_state_dict(torch.load(init)["reader"]); print("reader initialised from the caption-alignment stage A0:", init)
+reader initialised from the caption-alignment stage A0: imagine_ckpt/adv_a0_qwen2.5-0.5b_grid7/reader.pt
+trainable params: 2,162,688 || all params: 496,195,456 || trainable%: 0.4359
+prompt tokens (median): 38 | answer tokens: [16141, 25] | letter tokens: [362, 425, 356, 422]
+
+========================================================================
+A3: BEFORE training (text-only prior of the base model)
+========================================================================
+                                                                                                                                                                      
+=== before (n=2000; chance: acc=36.7% CE=1.060) ===
+  oracle        acc= 40.7%   CE=1.0790
+  wrong         acc= 41.6%   CE=1.0753
+  const         acc= 41.6%   CE=1.0488
+  image content is usable   (oracle vs wrong)          CE -0.0037 [-0.0141,+0.0071] | acc -0.95 [-3.30,+1.40] pts -> not distinguishable from 0
+  image helps vs blank      (oracle vs const)          CE -0.0302 [-0.0424,-0.0177] | acc -0.95 [-3.50,+1.60] pts -> OPPOSITE
+  any-image-token effect    (wrong vs const)           CE -0.0265 [-0.0392,-0.0137] | acc +0.00 [-2.45,+2.45] pts -> OPPOSITE
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 1386   43.1%    44.0%    45.0%
+     see              n=  614   35.3%    36.3%    34.0%
+  -- accuracy by family (columns: oracle | wrong | const)
+     count_see        n=  239   25.1%    26.8%    24.3%
+     fit_ball_box     n=  306   43.8%    51.6%    50.0%
+     fit_rect         n=  200   50.0%    48.5%    50.5%
+     grid_walk        n=  383   29.8%    32.6%    36.6%
+     mark_see         n=  162   21.0%    25.3%    23.5%
+     rel_see          n=  213   57.7%    55.4%    53.1%
+     spatial_grid     n=  307   40.7%    41.4%    47.2%
+     triangle         n=  190   65.3%    54.2%    44.7%
+
+========================================================================
+A4: training
+========================================================================
+epoch 1/4: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 1250/1250 [20:40<00:00,  1.01it/s, acc=0.744, loss=0.494]
+                                                                                                                                                                      
+=== epoch 1 (n=2000; chance: acc=36.7% CE=1.060) ===
+  oracle        acc= 74.2%   CE=0.4960
+  wrong         acc= 57.0%   CE=1.2514
+  const         acc= 57.3%   CE=0.7117
+  image content is usable   (oracle vs wrong)          CE +0.7554 [+0.6600,+0.8532] | acc +17.30 [+15.35,+19.10] pts -> SUPPORTED
+  image helps vs blank      (oracle vs const)          CE +0.2158 [+0.1955,+0.2349] | acc +16.95 [+15.15,+18.80] pts -> SUPPORTED
+  any-image-token effect    (wrong vs const)           CE -0.5396 [-0.6321,-0.4491] | acc -0.35 [-2.10,+1.45] pts -> OPPOSITE
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 1386   92.1%    67.2%    67.5%
+     see              n=  614   33.9%    33.7%    34.2%
+  -- accuracy by family (columns: oracle | wrong | const)
+     count_see        n=  239   26.8%    24.7%    27.6%
+     fit_ball_box     n=  306   99.0%    53.9%    49.7%
+     fit_rect         n=  200   92.0%    47.0%    50.5%
+     grid_walk        n=  383   78.3%    74.7%    77.8%
+     mark_see         n=  162   26.5%    25.9%    26.5%
+     rel_see          n=  213   47.4%    49.8%    47.4%
+     spatial_grid     n=  307   97.7%    97.7%    97.7%
+     triangle         n=  190  100.0%    45.8%    44.7%
+epoch 2/4: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 1250/1250 [20:49<00:00,  1.00it/s, acc=0.781, loss=0.423]
+                                                                                                                                                                      
+=== epoch 2 (n=2000; chance: acc=36.7% CE=1.060) ===
+  oracle        acc= 76.2%   CE=0.4478
+  wrong         acc= 58.6%   CE=1.3121
+  const         acc= 64.3%   CE=0.6412
+  image content is usable   (oracle vs wrong)          CE +0.8643 [+0.7560,+0.9766] | acc +17.65 [+15.80,+19.50] pts -> SUPPORTED
+  image helps vs blank      (oracle vs const)          CE +0.1934 [+0.1771,+0.2098] | acc +11.90 [+10.10,+13.65] pts -> SUPPORTED
+  any-image-token effect    (wrong vs const)           CE -0.6709 [-0.7784,-0.5670] | acc -5.75 [-7.55,-4.00] pts -> OPPOSITE
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 1386   95.5%    69.9%    77.2%
+     see              n=  614   32.9%    33.1%    35.3%
+  -- accuracy by family (columns: oracle | wrong | const)
+     count_see        n=  239   20.9%    20.1%    28.0%
+     fit_ball_box     n=  306   99.7%    49.7%    58.2%
+     fit_rect         n=  200   99.0%    45.5%    71.5%
+     grid_walk        n=  383   84.3%    80.9%    84.3%
+     mark_see         n=  162   31.5%    32.7%    30.2%
+     rel_see          n=  213   47.4%    47.9%    47.4%
+     spatial_grid     n=  307  100.0%    99.7%   100.0%
+     triangle         n=  190  100.0%    57.9%    62.6%
+epoch 3/4: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 1250/1250 [20:50<00:00,  1.00s/it, acc=0.794, loss=0.388]
+                                                                                                                                                                      
+=== epoch 3 (n=2000; chance: acc=36.7% CE=1.060) ===
+  oracle        acc= 82.5%   CE=0.3418
+  wrong         acc= 63.0%   CE=1.5172
+  const         acc= 75.9%   CE=0.4440
+  image content is usable   (oracle vs wrong)          CE +1.1755 [+1.0419,+1.3147] | acc +19.45 [+17.45,+21.50] pts -> SUPPORTED
+  image helps vs blank      (oracle vs const)          CE +0.1022 [+0.0828,+0.1218] | acc +6.50 [+4.45,+8.45] pts -> SUPPORTED
+  any-image-token effect    (wrong vs const)           CE -1.0733 [-1.2142,-0.9419] | acc -12.95 [-15.25,-10.70] pts -> OPPOSITE
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 1386   95.9%    76.2%    94.6%
+     see              n=  614   52.1%    33.2%    33.9%
+  -- accuracy by family (columns: oracle | wrong | const)
+     count_see        n=  239   52.3%    24.3%    24.7%
+     fit_ball_box     n=  306  100.0%    60.8%   100.0%
+     fit_rect         n=  200   99.0%    54.0%    98.5%
+     grid_walk        n=  383   86.2%    85.9%    85.4%
+     mark_see         n=  162   58.6%    32.7%    22.8%
+     rel_see          n=  213   46.9%    43.7%    52.6%
+     spatial_grid     n=  307   99.3%    99.0%    99.7%
+     triangle         n=  190  100.0%    67.9%    92.1%
+epoch 4/4: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 1250/1250 [23:00<00:00,  1.10s/it, acc=0.850, loss=0.296]
+                                                                                                                                                                      
+=== epoch 4 (n=2000; chance: acc=36.7% CE=1.060) ===
+  oracle        acc= 84.6%   CE=0.3186
+  wrong         acc= 64.5%   CE=1.6674
+  const         acc= 75.8%   CE=0.4443
+  image content is usable   (oracle vs wrong)          CE +1.3488 [+1.2069,+1.4999] | acc +20.05 [+18.00,+22.20] pts -> SUPPORTED
+  image helps vs blank      (oracle vs const)          CE +0.1257 [+0.0994,+0.1522] | acc +8.80 [+7.20,+10.35] pts -> SUPPORTED
+  any-image-token effect    (wrong vs const)           CE -1.2231 [-1.3735,-1.0819] | acc -11.25 [-13.25,-9.30] pts -> OPPOSITE
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 1386   96.6%    78.5%    95.4%
+     see              n=  614   57.5%    33.1%    31.6%
+  -- accuracy by family (columns: oracle | wrong | const)
+     count_see        n=  239   64.4%    24.3%    22.2%
+     fit_ball_box     n=  306  100.0%    67.6%   100.0%
+     fit_rect         n=  200   99.5%    61.5%    98.5%
+     grid_walk        n=  383   88.3%    87.2%    87.5%
+     mark_see         n=  162   60.5%    30.2%    22.2%
+     rel_see          n=  213   47.4%    45.1%    49.3%
+     spatial_grid     n=  307   99.7%    99.0%   100.0%
+     triangle         n=  190  100.0%    63.2%    93.2%
+D:\MyEverything\pythonn\lib\site-packages\peft\utils\other.py:1228: UserWarning: Unable to fetch remote file due to the following error (MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-0.5B/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000139D390ACD0>: Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: 66498182-8d5c-47e8-86bc-79ee408e54fb)') - silently ignoring the lookup for the file config.json in Qwen/Qwen2.5-0.5B.
+  warnings.warn(
+D:\MyEverything\pythonn\lib\site-packages\peft\utils\save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-0.5B - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+========================================================================
+A5: final validation
+========================================================================
+                                                                                                                                                                      
+=== final (n=2000; chance: acc=36.7% CE=1.060) ===
+  oracle        acc= 84.6%   CE=0.3186
+  wrong         acc= 64.5%   CE=1.6674
+  const         acc= 75.8%   CE=0.4443
+  image content is usable   (oracle vs wrong)          CE +1.3488 [+1.2069,+1.4999] | acc +20.05 [+18.00,+22.20] pts -> SUPPORTED
+  image helps vs blank      (oracle vs const)          CE +0.1257 [+0.0994,+0.1522] | acc +8.80 [+7.20,+10.35] pts -> SUPPORTED
+  any-image-token effect    (wrong vs const)           CE -1.2231 [-1.3735,-1.0819] | acc -11.25 [-13.25,-9.30] pts -> OPPOSITE
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 1386   96.6%    78.5%    95.4%
+     see              n=  614   57.5%    33.1%    31.6%
+  -- accuracy by family (columns: oracle | wrong | const)
+     count_see        n=  239   64.4%    24.3%    22.2%
+     fit_ball_box     n=  306  100.0%    67.6%   100.0%
+     fit_rect         n=  200   99.5%    61.5%    98.5%
+     grid_walk        n=  383   88.3%    87.2%    87.5%
+     mark_see         n=  162   60.5%    30.2%    22.2%
+     rel_see          n=  213   47.4%    45.1%    49.3%
+     spatial_grid     n=  307   99.7%    99.0%   100.0%
+     triangle         n=  190  100.0%    63.2%    93.2%
+  image content is usable   (oracle vs wrong)          CE +1.3488 [+1.2069,+1.4999] | acc +20.05 [+18.00,+22.20] pts -> SUPPORTED
+
+PHASE A PASSED: the reader uses image content -> run Phase B.
+saved imagine_ckpt/adv_a_qwen2.5-0.5b_grid7_spatial2
+STEP 8-ADVANCED-A OK
+[data] spatial_cot_v2[test_ood] 2000 items
+2026-12-19 01:29:06.299833: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-19 01:29:12.355421: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Traceback (most recent call last):
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "D:\MyEverything\pythonn\lib\socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connection.py", line 704, in connect
+    self.sock = sock = self._new_conn()
+  File "D:\MyEverything\pythonn\lib\site-packages\urllib3\connection.py", line 205, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: <urllib3.connection.HTTPSConnection object at 0x000001E046DD7640>: Failed to resolve 'huggingface.co' ([Errno 11001] getaddrinfo failed)
+
+
+
+  >> python experiments\track2_advanced\imagine_step8_advanced_a_eval.py --data spatial2 --vis grid --grid 7 --split test_ood --n 2000
+[data] spatial_cot_v2[test_ood] 2000 items
+2026-12-19 01:33:30.966674: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-19 01:33:35.222031: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [spatial2_test_ood2000]: 100%|█████████████████████████████████████████████████████████████████████████████████████████| 63/63 [00:42<00:00,  1.48it/s]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_advanced_a_eval.py:17: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  tok, model = load_lm(a.model); d_model = model.config.hidden_size; ck = torch.load(f"{src}/reader.pt")
+
+=== test_ood (Phase-A model) (n=2000; chance: acc=40.3% CE=0.963) ===
+  oracle        acc= 94.2%   CE=0.2021
+  wrong         acc= 71.0%   CE=2.5905
+  const         acc= 87.1%   CE=0.5949
+  image content is usable   (oracle vs wrong)          CE +2.3884 [+2.1726,+2.6067] | acc +23.20 [+21.25,+25.15] pts -> SUPPORTED
+  image helps vs blank      (oracle vs const)          CE +0.3927 [+0.3135,+0.4729] | acc +7.10 [+5.85,+8.40] pts -> SUPPORTED
+  -- accuracy by track (columns: oracle | wrong | const)
+     imagine          n= 2000   94.2%    71.0%    87.1%
+  -- accuracy by family (columns: oracle | wrong | const)
+     fit_ball_box     n=  490   98.4%    63.9%    98.4%
+     fit_rect         n=  404   99.0%    62.4%    99.0%
+     grid_walk        n=  488   80.9%    81.8%    80.9%
+     spatial_grid     n=  291   97.3%    96.9%    97.3%
+     triangle         n=  327   98.8%    52.9%    55.4%
+
+HEADROOM = families where 'const' (text only) is clearly below 100% -> candidates for imagination experiments.
+STEP 8-ADVANCED-A-EVAL OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+22nd December 2026
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> Remove-Item Env:HF_HUB_OFFLINE -ErrorAction SilentlyContinue
+>> $env:PYTHONPATH = "lib"
+>> python experiments\track2_advanced\imagine_step8_walk_final_a.py --grid 7 --epochs 4
+
+========================================================================
+WF-A1: load grid_walk FINAL board images (grid=7)
+========================================================================
+[data] spatial_cot_v2[train] 40000 items
+2026-12-22 00:35:11.572158: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 00:35:13.943877: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [walkfinal_train7878]: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 247/247 [01:28<00:00,  2.79it/s]
+[data] spatial_cot_v2[val] 3000 items
+CLIP features [walkfinal_val591]: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 19/19 [00:07<00:00,  2.68it/s]
+train 7878 | val 591 | visual tokens: 49 x 768
+
+========================================================================
+WF-A2: model + aligned A0 reader
+========================================================================
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_final_a.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  reader.load_state_dict(torch.load(init)["reader"])
+reader initialised from A0: imagine_ckpt/adv_a0_qwen2.5-0.5b_grid7/reader.pt
+trainable params: 2,162,688 || all params: 496,195,456 || trainable%: 0.4359
+
+========================================================================
+WF-A3: BEFORE training
+========================================================================
+                                                                                                                                                                                  
+=== val before (n=591; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 29.3%   CE=1.4178
+  wrong         acc= 30.3%   CE=1.4018
+  const         acc= 36.5%   CE=1.3596
+  final board usable  (oracle_final vs wrong)          CE -0.0159 [-0.0325,+0.0010] | acc -1.02 [-4.57,+2.54] pts -> not distinguishable from 0
+  final board vs text (oracle_final vs const)          CE -0.0582 [-0.0863,-0.0305] | acc -7.28 [-10.66,-3.72] pts -> OPPOSITE
+  oracle_final  acc= 29.3%   CE=1.4178
+  wrong         acc= 30.3%   CE=1.4018
+  const         acc= 36.5%   CE=1.3596
+  final board usable  (oracle_final vs wrong)          CE -0.0159 [-0.0325,+0.0010] | acc -1.02 [-4.57,+2.54] pts -> not distinguishable from 0
+  final board vs text (oracle_final vs const)          CE -0.0582 [-0.0863,-0.0305] | acc -7.28 [-10.66,-3.72] pts -> OPPOSITE
+  wrong         acc= 30.3%   CE=1.4018
+  const         acc= 36.5%   CE=1.3596
+  final board usable  (oracle_final vs wrong)          CE -0.0159 [-0.0325,+0.0010] | acc -1.02 [-4.57,+2.54] pts -> not distinguishable from 0
+  final board vs text (oracle_final vs const)          CE -0.0582 [-0.0863,-0.0305] | acc -7.28 [-10.66,-3.72] pts -> OPPOSITE
+  final board usable  (oracle_final vs wrong)          CE -0.0159 [-0.0325,+0.0010] | acc -1.02 [-4.57,+2.54] pts -> not distinguishable from 0
+  final board vs text (oracle_final vs const)          CE -0.0582 [-0.0863,-0.0305] | acc -7.28 [-10.66,-3.72] pts -> OPPOSITE
+  final board vs text (oracle_final vs const)          CE -0.0582 [-0.0863,-0.0305] | acc -7.28 [-10.66,-3.72] pts -> OPPOSITE
+
+========================================================================
+WF-A4: training on grid_walk final boards
+========================================================================
+epoch 1/4: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 492/492 [08:54<00:00,  1.09s/it, acc=0.863, loss=0.435] 
+
+========================================================================
+WF-A4: training on grid_walk final boards
+========================================================================
+epoch 1/4: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 492/492 [08:54<00:00,  1.09s/it, acc=0.863, loss=0.435] 
+WF-A4: training on grid_walk final boards
+========================================================================
+epoch 1/4: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 492/492 [08:54<00:00,  1.09s/it, acc=0.863, loss=0.435] 
+
+=== val epoch 1 (n=591; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 87.8%   CE=0.3127
+  wrong         acc= 78.0%   CE=0.5930
+
+=== val epoch 1 (n=591; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 87.8%   CE=0.3127
+  wrong         acc= 78.0%   CE=0.5930
+  oracle_final  acc= 87.8%   CE=0.3127
+  wrong         acc= 78.0%   CE=0.5930
+  const         acc= 80.0%   CE=0.5051
+  const         acc= 80.0%   CE=0.5051
+  final board usable  (oracle_final vs wrong)          CE +0.2802 [+0.2092,+0.3548] | acc +9.81 [+6.77,+12.86] pts -> SUPPORTED
+  final board vs text (oracle_final vs const)          CE +0.1923 [+0.1368,+0.2511] | acc +7.78 [+4.74,+10.83] pts -> SUPPORTED
+epoch 2/4: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 492/492 [09:03<00:00,  1.10s/it, acc=0.881, loss=0.322] 
+
+=== val epoch 2 (n=591; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 93.7%   CE=0.1846
+  wrong         acc= 82.1%   CE=0.6417
+  const         acc= 87.3%   CE=0.3413
+  final board usable  (oracle_final vs wrong)          CE +0.4571 [+0.3596,+0.5581] | acc +11.68 [+8.63,+14.72] pts -> SUPPORTED
+  final board vs text (oracle_final vs const)          CE +0.1567 [+0.1140,+0.2034] | acc +6.43 [+4.06,+8.80] pts -> SUPPORTED
+epoch 3/4: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 492/492 [08:53<00:00,  1.08s/it, acc=0.975, loss=0.091]
+                                                                                                                                                                                  
+=== val epoch 3 (n=591; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 95.4%   CE=0.1498
+  wrong         acc= 76.0%   CE=1.3116
+  const         acc= 88.5%   CE=0.3430
+  final board usable  (oracle_final vs wrong)          CE +1.1618 [+0.9549,+1.3730] | acc +19.46 [+15.91,+23.01] pts -> SUPPORTED
+  final board vs text (oracle_final vs const)          CE +0.1932 [+0.1225,+0.2668] | acc +6.94 [+4.40,+9.48] pts -> SUPPORTED
+epoch 4/4: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 492/492 [08:41<00:00,  1.06s/it, acc=0.969, loss=0.091]
+                                                                                                                                                                                  
+=== val epoch 4 (n=591; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 96.6%   CE=0.1543
+  wrong         acc= 78.7%   CE=1.2833
+  const         acc= 88.5%   CE=0.3561
+  final board usable  (oracle_final vs wrong)          CE +1.1290 [+0.9197,+1.3432] | acc +17.94 [+14.72,+21.15] pts -> SUPPORTED
+  final board vs text (oracle_final vs const)          CE +0.2018 [+0.1263,+0.2800] | acc +8.12 [+5.75,+10.49] pts -> SUPPORTED
+
+========================================================================
+WF-A5: GATEKEEPER EVALUATION (test & test_ood)
+========================================================================
+[data] spatial_cot_v2[test] 3000 items
+CLIP features [walkfinal_test560]: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 18/18 [00:07<00:00,  2.53it/s]
+
+=== TEST grid_walk (final board) (n=560; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 95.7%   CE=0.1506
+  wrong         acc= 77.9%   CE=1.3776
+  const         acc= 90.0%   CE=0.3126
+  final board usable  (oracle_final vs wrong)          CE +1.2270 [+0.9902,+1.4698] | acc +17.86 [+14.29,+21.61] pts -> SUPPORTED
+  final board vs text (oracle_final vs const)          CE +0.1620 [+0.0811,+0.2476] | acc +5.71 [+3.57,+8.04] pts -> SUPPORTED
+[data] spatial_cot_v2[test_ood] 2000 items
+CLIP features [walkfinal_test_ood488]: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 16/16 [00:06<00:00,  2.60it/s]
+
+=== TEST_OOD grid_walk (final board) (n=488; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 87.7%   CE=0.5020
+  wrong         acc= 70.7%   CE=1.5355
+  const         acc= 78.9%   CE=0.5441
+  final board usable  (oracle_final vs wrong)          CE +1.0335 [+0.7979,+1.2597] | acc +17.01 [+13.11,+20.90] pts -> SUPPORTED
+  final board vs text (oracle_final vs const)          CE +0.0421 [-0.0765,+0.1520] | acc +8.81 [+5.33,+12.09] pts -> not distinguishable from 0
+
+GATEKEEPER RESULT (test_ood): oracle_final=87.7% vs const=78.9% (gap +8.8 pts)
+VERDICT: FAIL -> CLIP 7x7 cannot reliably read (row, col) coordinates on 7x7/8x8 OOD boards. Stop grid_walk here and lock in your paper.
+saved imagine_ckpt/adv_a_qwen2.5-0.5b_grid7_walkfinal
+STEP 8-WALK-FINAL-A OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+22nd December 2026 Night
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> # 1. Clean environment
+>> Remove-Item Env:HF_HUB_OFFLINE -ErrorAction SilentlyContinue
+>> $env:PYTHONPATH = "lib"
+>>
+>> # 2. Run Seed 1 (~55 min) and Seed 2 (~55 min) — zero overwrites
+>> python experiments\track2_advanced\imagine_step8_multiseed.py --seed 1
+>> python experiments\track2_advanced\imagine_step8_multiseed.py --seed 2
+
+========================================================================
+SEED 1 | 1/3: Phase B (Imagination Head)
+========================================================================
+[data] spatial_cot_v2[train] 20000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_train20000]
+[data] track filter 'imagine': 14017 items
+[data] spatial_cot_v2[val] 2000 items
+[data] CLIP features cache hit [spatial2_validation2000]
+[data] track filter 'imagine': 1386 items
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-22 01:35:13.896015: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 01:35:20.925749: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_multiseed.py:63: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+seed1 ep 1/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 876/876 [16:07<00:00,  1.10s/it]
+seed1 ep 2/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 876/876 [16:04<00:00,  1.10s/it]
+seed1 ep 3/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 876/876 [16:05<00:00,  1.10s/it]
+
+========================================================================
+SEED 1 | 2/3: Empirical Gate
+========================================================================
+[data] spatial_cot_v2[train] 6000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_train6000]
+[data] track filter 'imagine': 4209 items
+
+========================================================================
+SEED 1 | 3/3: Held-Out Evaluation (test & test_ood)
+========================================================================
+[data] spatial_cot_v2[test] 2000 items
+[data] CLIP features cache hit [spatial2_test2000]
+[data] track filter 'imagine': 1409 items
+
+=== SEED 1 | test (n=1409; chance: acc=37.4% CE=1.041) ===
+  oracle        acc= 97.3%   CE=0.1001
+  own           acc= 96.5%   CE=0.1232
+  own_shuffled  acc= 94.9%   CE=0.1970
+  gated_own     acc= 96.7%   CE=0.1189
+  wrong         acc= 91.7%   CE=0.4710
+  const         acc= 96.5%   CE=0.1248
+  own is example-specific (shuf - own)                 CE +0.0737 [+0.0371,+0.1159] | acc +1.63 [+0.92,+2.41] pts -> SUPPORTED
+  own vs blank            (const - own)                CE +0.0015 [-0.0120,+0.0144] | acc +0.07 [-0.35,+0.50] pts -> not distinguishable from 0
+  gated_own vs raw own    (own - gated)                CE +0.0043 [+0.0010,+0.0084] | acc +0.14 [+0.00,+0.35] pts -> SUPPORTED
+  gated_own vs blank      (const - gated)              CE +0.0059 [-0.0073,+0.0193] | acc +0.21 [-0.21,+0.64] pts -> not distinguishable from 0
+  -- accuracy by family (columns: oracle | own | own_shuffled | gated_own | wrong | const)
+     fit_ball_box     n=  301  100.0%   100.0%    98.7%   100.0%    91.7%   100.0%
+     fit_rect         n=  197  100.0%   100.0%    99.0%   100.0%    94.9%   100.0%
+     grid_walk        n=  382   90.1%    89.8%    88.7%    90.1%    87.4%    90.1%
+     spatial_grid     n=  326  100.0%   100.0%   100.0%   100.0%   100.0%   100.0%
+     triangle         n=  203  100.0%    95.1%    88.7%    95.6%    83.3%    94.1%
+  retrieval top1=0.065 top5=0.229
+[data] spatial_cot_v2[test_ood] 2000 items
+[data] CLIP features cache hit [spatial2_test_ood2000]
+[data] track filter 'imagine': 2000 items
+
+=== SEED 1 | test_ood (n=2000; chance: acc=40.3% CE=0.963) ===
+  oracle        acc= 93.7%   CE=0.2097
+  own           acc= 85.7%   CE=0.8922
+  own_shuffled  acc= 85.0%   CE=0.8936
+  gated_own     acc= 85.8%   CE=0.8582
+  wrong         acc= 82.8%   CE=1.1570
+  const         acc= 85.3%   CE=0.7806
+  own is example-specific (shuf - own)                 CE +0.0014 [-0.0675,+0.0739] | acc +0.70 [-0.05,+1.50] pts -> not distinguishable from 0
+  own vs blank            (const - own)                CE -0.1116 [-0.1566,-0.0651] | acc +0.35 [-0.10,+0.80] pts -> OPPOSITE
+  gated_own vs raw own    (own - gated)                CE +0.0340 [+0.0237,+0.0448] | acc +0.15 [-0.05,+0.40] pts -> SUPPORTED
+  gated_own vs blank      (const - gated)              CE -0.0776 [-0.1191,-0.0331] | acc +0.50 [+0.05,+1.00] pts -> OPPOSITE
+  -- accuracy by family (columns: oracle | own | own_shuffled | gated_own | wrong | const)
+     fit_ball_box     n=  490   99.2%    99.0%    96.7%    98.8%    92.7%    97.6%
+     fit_rect         n=  404   99.3%    99.0%    96.8%    99.0%    91.6%    99.3%
+     grid_walk        n=  488   77.5%    76.6%    76.6%    77.3%    76.0%    75.8%
+     spatial_grid     n=  291   99.0%    99.0%    99.3%    99.3%    99.7%    98.6%
+     triangle         n=  327   98.2%    50.8%    52.3%    50.8%    52.6%    52.0%
+  retrieval top1=0.010 top5=0.048
+
+saved imagine_ckpt/adv_b_qwen2.5-0.5b_grid3_spatial2_imagine_seed1/head.pt, imagine_ckpt/adv_gate_qwen2.5-0.5b_grid3_spatial2_imagine_seed1/gate.pt, and imagine_out/multiseed_qwen2.5-0.5b_grid3_spatial2_seed1.json
+MULTISEED 1 OK
+
+========================================================================
+SEED 2 | 1/3: Phase B (Imagination Head)
+========================================================================
+[data] spatial_cot_v2[train] 20000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_train20000]
+[data] track filter 'imagine': 14017 items
+[data] spatial_cot_v2[val] 2000 items
+[data] CLIP features cache hit [spatial2_validation2000]
+[data] track filter 'imagine': 1386 items
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-22 02:36:41.144497: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 02:36:43.638675: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_multiseed.py:63: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+seed2 ep 1/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 876/876 [16:15<00:00,  1.11s/it]
+seed2 ep 2/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 876/876 [16:36<00:00,  1.14s/it]
+seed2 ep 3/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 876/876 [16:35<00:00,  1.14s/it]
+
+========================================================================
+SEED 2 | 2/3: Empirical Gate
+========================================================================
+[data] spatial_cot_v2[train] 6000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_train6000]
+[data] track filter 'imagine': 4209 items
+
+========================================================================
+SEED 2 | 3/3: Held-Out Evaluation (test & test_ood)
+========================================================================
+[data] spatial_cot_v2[test] 2000 items
+[data] CLIP features cache hit [spatial2_test2000]
+[data] track filter 'imagine': 1409 items
+
+=== SEED 2 | test (n=1409; chance: acc=37.4% CE=1.041) ===
+  oracle        acc= 97.3%   CE=0.1001
+  own           acc= 96.6%   CE=0.1270
+  own_shuffled  acc= 95.0%   CE=0.1937
+  gated_own     acc= 96.6%   CE=0.1265
+  wrong         acc= 91.7%   CE=0.4710
+  const         acc= 96.5%   CE=0.1248
+  own is example-specific (shuf - own)                 CE +0.0667 [+0.0328,+0.1045] | acc +1.56 [+0.85,+2.34] pts -> SUPPORTED
+  own vs blank            (const - own)                CE -0.0022 [-0.0147,+0.0096] | acc +0.14 [-0.28,+0.57] pts -> not distinguishable from 0
+  gated_own vs raw own    (own - gated)                CE +0.0004 [-0.0015,+0.0024] | acc +0.00 [+0.00,+0.00] pts -> not distinguishable from 0
+  gated_own vs blank      (const - gated)              CE -0.0017 [-0.0137,+0.0097] | acc +0.14 [-0.28,+0.57] pts -> not distinguishable from 0
+  -- accuracy by family (columns: oracle | own | own_shuffled | gated_own | wrong | const)
+     fit_ball_box     n=  301  100.0%   100.0%    99.0%   100.0%    91.7%   100.0%
+     fit_rect         n=  197  100.0%   100.0%    99.5%   100.0%    94.9%   100.0%
+     grid_walk        n=  382   90.1%    90.1%    88.7%    90.1%    87.4%    90.1%
+     spatial_grid     n=  326  100.0%   100.0%   100.0%   100.0%   100.0%   100.0%
+     triangle         n=  203  100.0%    95.1%    88.7%    95.1%    83.3%    94.1%
+  retrieval top1=0.063 top5=0.228
+[data] spatial_cot_v2[test_ood] 2000 items
+[data] CLIP features cache hit [spatial2_test_ood2000]
+[data] track filter 'imagine': 2000 items
+
+=== SEED 2 | test_ood (n=2000; chance: acc=40.3% CE=0.963) ===
+  oracle        acc= 93.7%   CE=0.2097
+  own           acc= 85.7%   CE=0.9073
+  own_shuffled  acc= 84.7%   CE=0.9093
+  gated_own     acc= 85.5%   CE=0.8733
+  wrong         acc= 82.8%   CE=1.1570
+  const         acc= 85.3%   CE=0.7806
+  own is example-specific (shuf - own)                 CE +0.0020 [-0.0650,+0.0733] | acc +1.00 [+0.20,+1.80] pts -> not distinguishable from 0
+  own vs blank            (const - own)                CE -0.1267 [-0.1714,-0.0797] | acc +0.40 [-0.05,+0.85] pts -> OPPOSITE
+  gated_own vs raw own    (own - gated)                CE +0.0340 [-0.0002,+0.0637] | acc -0.15 [-0.50,+0.15] pts -> not distinguishable from 0
+  gated_own vs blank      (const - gated)              CE -0.0927 [-0.1170,-0.0694] | acc +0.25 [-0.20,+0.70] pts -> OPPOSITE
+  -- accuracy by family (columns: oracle | own | own_shuffled | gated_own | wrong | const)
+     fit_ball_box     n=  490   99.2%    99.0%    96.5%    97.8%    92.7%    97.6%
+     fit_rect         n=  404   99.3%    99.0%    96.0%    99.3%    91.6%    99.3%
+     grid_walk        n=  488   77.5%    77.0%    76.6%    77.5%    76.0%    75.8%
+     spatial_grid     n=  291   99.0%    99.0%    99.3%    99.0%    99.7%    98.6%
+     triangle         n=  327   98.2%    50.5%    52.0%    50.5%    52.6%    52.0%
+  retrieval top1=0.010 top5=0.047
+
+saved imagine_ckpt/adv_b_qwen2.5-0.5b_grid3_spatial2_imagine_seed2/head.pt, imagine_ckpt/adv_gate_qwen2.5-0.5b_grid3_spatial2_imagine_seed2/gate.pt, and imagine_out/multiseed_qwen2.5-0.5b_grid3_spatial2_seed2.json
+MULTISEED 2 OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+S D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+ *  History restored 
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> $env:PYTHONPATH = "lib;experiments\track2_advanced"
+>> 
+>> # 1. Zero-shot overfitting check on real-world photos (~5-10 min total)
+>> python experiments\track2_advanced\imagine_eval_external.py --bench cvbench --grid 3 --n 1000
+>> python experiments\track2_advanced\imagine_eval_external.py --bench cvbench --grid 7 --n 1000
+>> python experiments\track2_advanced\imagine_eval_external.py --bench aokvqa --grid 3 --n 1145
+>> 
+>> # 2. Full real-world natural-image validation on A-OKVQA (~2-3 hours total)
+>> python experiments\track2_advanced\imagine_aokvqa_pipeline.py --grid 3 --epochs_a 3 --epochs_b 3
+
+========================================================================
+ZERO-SHOT EXTERNAL EVAL: CVBENCH (using spatial2 grid=3 weights)
+========================================================================
+README.md: 6.14kB [00:00, 6.13MB/s]
+D:\MyEverything\pythonn\lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\sripr\.cache\huggingface\hub\datasets--nyu-visionx--CV-Bench. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+test_2d.parquet: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 185M/185M [00:04<00:00, 44.2MB/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+test_3d.parquet: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 220M/220M [00:03<00:00, 61.1MB/s]
+Generating test split: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 2638/2638 [00:00<00:00, 4542.36 examples/s]
+caching CV-Bench:  38%|████████████████████████████████████████████▎                                                                        | 1000/2638 [00:08<00:13, 123.96it/s]
+2026-12-22 22:32:12.996125: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 22:32:19.379272: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [ext_cvbench1000]: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 32/32 [00:18<00:00,  1.71it/s]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_eval_external.py:70: FutureWarning: You are using `torch.load`with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't havefull control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_eval_external.py:83: FutureWarning: You are using `torch.load`with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't havefull control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckB = torch.load(f"{srcB}/head.pt")
+
+=== ZERO-SHOT CVBENCH (grid=3) (n=1000; chance: acc=30.5% CE=1.268) ===
+  oracle        acc= 19.3%   CE=2.4949
+  wrong         acc= 18.0%   CE=2.5383
+  const         acc= 24.3%   CE=1.2846
+  own           acc= 18.5%   CE=2.5481
+  own_shuffled  acc= 19.4%   CE=2.2945
+  image usable zero-shot (oracle vs wrong)             CE +0.0433 [-0.0549,+0.1456] | acc +1.30 [-1.50,+4.10] pts -> not distinguishable from 0
+  image vs blank         (oracle vs const)             CE -1.2104 [-1.3066,-1.1191] | acc -5.00 [-8.40,-1.50] pts -> OPPOSITE
+  own example-specific   (shuf - own)                  CE -0.2536 [-0.3242,-0.1842] | acc -0.90 [-2.40,+0.50] pts -> OPPOSITE
+  own vs blank           (const - own)                 CE -1.2635 [-1.3453,-1.1867] | acc -5.80 [-7.80,-3.90] pts -> OPPOSITE
+  -- accuracy by family (columns: oracle | wrong | const | own | own_shuffled)
+     Count            n=  709    7.8%     6.6%    13.4%     5.5%     5.9%
+     Relation         n=  291   47.4%    45.7%    50.9%    50.2%    52.2%
+
+EXTERNAL EVAL OK
+
+========================================================================
+ZERO-SHOT EXTERNAL EVAL: CVBENCH (using spatial2 grid=7 weights)
+========================================================================
+[data] CV-Bench cache hit: 1000 items
+2026-12-22 22:34:17.656999: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 22:34:20.589169: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [ext_cvbench1000]: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 32/32 [00:10<00:00,  3.12it/s]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_eval_external.py:70: FutureWarning: You are using `torch.load`with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't havefull control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+
+=== ZERO-SHOT CVBENCH (grid=7) (n=1000; chance: acc=30.5% CE=1.268) ===
+  oracle        acc= 23.9%   CE=1.5169
+  wrong         acc= 21.0%   CE=1.5860
+  const         acc= 31.7%   CE=1.2749
+  image usable zero-shot (oracle vs wrong)             CE +0.0691 [+0.0267,+0.1125] | acc +2.90 [-0.20,+5.90] pts -> SUPPORTED
+  image vs blank         (oracle vs const)             CE -0.2420 [-0.2804,-0.2048] | acc -7.80 [-11.30,-4.20] pts -> OPPOSITE
+  -- accuracy by family (columns: oracle | wrong | const)
+     Count            n=  709   13.0%    11.4%    23.3%
+     Relation         n=  291   50.5%    44.3%    52.2%
+
+EXTERNAL EVAL OK
+
+========================================================================
+ZERO-SHOT EXTERNAL EVAL: AOKVQA (using spatial2 grid=3 weights)
+========================================================================
+README.md: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 964/964 [00:00<00:00, 71.5kB/s]
+D:\MyEverything\pythonn\lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\sripr\.cache\huggingface\hub\datasets--HuggingFaceM4--A-OKVQA. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+(…)-00000-of-00002-c1d24de3bacb5e0c.parquet: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 462M/462M [00:15<00:00, 29.1MB/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+(…)-00001-of-00002-6b4f3abe2dc385d0.parquet: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 464M/464M [00:07<00:00, 64.8MB/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+(…)-00000-of-00001-b2bd0de231b6326a.parquet: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 60.4M/60.4M [00:00<00:00, 85.9MB/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+(…)-00000-of-00001-d306bf3ad53b6618.parquet: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 337M/337M [00:03<00:00, 89.1MB/s]
+Generating train split: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 17056/17056 [00:02<00:00, 6441.38 examples/s]
+Generating validation split: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 1145/1145 [00:00<00:00, 10488.44 examples/s]
+Generating test split: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 6702/6702 [00:00<00:00, 7312.69 examples/s] 
+caching A-OKVQA[validation]: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 1145/1145 [00:06<00:00, 167.31it/s]
+2026-12-22 22:36:24.161709: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 22:36:27.733008: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [ext_aokvqa1145]: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 36/36 [00:22<00:00,  1.57it/s]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_eval_external.py:70: FutureWarning: You are using `torch.load`with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't havefull control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_eval_external.py:83: FutureWarning: You are using `torch.load`with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't havefull control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckB = torch.load(f"{srcB}/head.pt")
+
+=== ZERO-SHOT AOKVQA (grid=3) (n=1145; chance: acc=25.0% CE=1.386) ===
+  oracle        acc= 32.1%   CE=1.4886
+  wrong         acc= 33.9%   CE=1.4684
+  const         acc= 30.8%   CE=1.3604
+  own           acc= 33.6%   CE=1.3890
+  own_shuffled  acc= 33.0%   CE=1.3895
+  image usable zero-shot (oracle vs wrong)             CE -0.0202 [-0.0637,+0.0238] | acc -1.75 [-4.45,+0.87] pts -> not distinguishable from 0
+  image vs blank         (oracle vs const)             CE -0.1282 [-0.1726,-0.0848] | acc +1.31 [-1.75,+4.28] pts -> OPPOSITE
+  own example-specific   (shuf - own)                  CE +0.0005 [-0.0039,+0.0052] | acc +0.61 [-0.52,+1.75] pts -> not distinguishable from 0
+  own vs blank           (const - own)                 CE -0.0286 [-0.0542,-0.0024] | acc +2.79 [+0.35,+5.33] pts -> OPPOSITE
+  -- accuracy by family (columns: oracle | wrong | const | own | own_shuffled)
+     aokvqa           n= 1145   32.1%    33.9%    30.8%    33.6%    33.0%
+
+EXTERNAL EVAL OK
+
+========================================================================
+A-OKVQA 1/3: Download & cache CLIP features (grid=3)
+========================================================================
+caching A-OKVQA[train]: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████▋| 17000/17056 [01:46<00:00, 160.03it/s]
+[data] A-OKVQA[validation] cache hit: 1145 items
+2026-12-22 22:40:18.787287: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-22 22:40:22.096694: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [aokvqa_tr17000]: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 532/532 [05:29<00:00,  1.61it/s]
+CLIP features [aokvqa_va1145]: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 36/36 [00:12<00:00,  2.94it/s]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_aokvqa_pipeline.py:36: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  if os.path.exists(init): reader.load_state_dict(torch.load(init)["reader"]); print("loaded A0:", init)
+loaded A0: imagine_ckpt/adv_a0_qwen2.5-0.5b_grid3/reader.pt
+trainable params: 2,162,688 || all params: 496,195,456 || trainable%: 0.4359
+
+========================================================================
+A-OKVQA 2/3: Phase A (Reader + LoRA on real photos)
+========================================================================
+A-OKVQA Phase A ep 1/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1062/1062 [18:42<00:00,  1.06s/it] 
+A-OKVQA Phase A ep 2/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1062/1062 [15:53<00:00,  1.11it/s] 
+A-OKVQA Phase A ep 3/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1062/1062 [16:12<00:00,  1.09it/s] 
+
+========================================================================
+A-OKVQA 3/3: Phase B (Imagination Head on real photos) + Eval
+========================================================================
+A-OKVQA Phase B ep 1/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1062/1062 [19:45<00:00,  1.12s/it] 
+A-OKVQA Phase B ep 2/3:  70%|███████████████████████████████████████████████████████████████████████████████                                  | 743/1062 [13:40<05:28,  1.03s/it] 
+A-OKVQA Phase B ep 2/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1062/1062 [18:53<00:00,  1.07s/it] 
+A-OKVQA Phase B ep 3/3: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1062/1062 [16:18<00:00,  1.09it/s] 
+
+=== A-OKVQA VAL (grid=3) (n=1145; chance: acc=25.0% CE=1.386) ===
+  oracle        acc= 51.3%   CE=1.3738
+  own           acc= 47.3%   CE=1.4342
+  own_shuffled  acc= 46.9%   CE=1.4321
+  wrong         acc= 45.7%   CE=1.4638
+  const         acc= 47.0%   CE=1.4181
+  image usable         (oracle vs wrong)               CE +0.0899 [+0.0394,+0.1413] | acc +5.59 [+3.14,+8.03] pts -> SUPPORTED
+  image vs blank       (oracle vs const)               CE +0.0442 [+0.0061,+0.0816] | acc +4.28 [+2.27,+6.29] pts -> SUPPORTED
+  own example-specific (shuf - own)                    CE -0.0021 [-0.0163,+0.0119] | acc +0.44 [-0.70,+1.57] pts -> not distinguishable from 0
+  own vs blank         (const - own)                   CE -0.0161 [-0.0291,-0.0038] | acc +0.35 [-0.70,+1.40] pts -> OPPOSITE
+
+A-OKVQA PIPELINE OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> $env:PYTHONPATH = "lib"
+>> python experiments\track2_advanced\imagine_vis_decoder.py --epochs 15
+
+========================================================================
+VD-1: load spatial2 imagine-track CLIP 3x3 features + preload 128x128 RGB
+========================================================================
+[data] spatial_cot_v2[train] 20000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_train20000]
+[data] track filter 'imagine': 14017 items
+SharpDiagramDecoder params: 3.23M
+
+========================================================================
+VD-2: train decoder on true CLIP 3x3 features (L1 + edge loss)
+========================================================================
+decoder ep 1/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:49<00:00,  4.40it/s, loss=0.3922]
+decoder ep 2/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:49<00:00,  4.40it/s, loss=0.3039] 
+decoder ep 3/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:49<00:00,  4.38it/s, loss=0.2541] 
+decoder ep 4/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:49<00:00,  4.39it/s, loss=0.2129] 
+decoder ep 5/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:50<00:00,  4.38it/s, loss=0.1722] 
+decoder ep 6/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:53<00:00,  4.13it/s, loss=0.1459] 
+decoder ep 7/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:52<00:00,  4.17it/s, loss=0.1302] 
+decoder ep 8/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:53<00:00,  4.13it/s, loss=0.1085] 
+decoder ep 9/15: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:51<00:00,  4.26it/s, loss=0.0995] 
+decoder ep 10/15: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:51<00:00,  4.25it/s, loss=0.0859] 
+decoder ep 11/15: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:53<00:00,  4.12it/s, loss=0.0768] 
+decoder ep 12/15: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:54<00:00,  4.01it/s, loss=0.0664] 
+decoder ep 13/15: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:55<00:00,  3.97it/s, loss=0.0613] 
+decoder ep 14/15: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:52<00:00,  4.16it/s, loss=0.0583] 
+decoder ep 15/15: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 219/219 [00:49<00:00,  4.39it/s, loss=0.0584] 
+
+========================================================================
+VD-3: render blank-slate imaginations on test & test_ood
+========================================================================
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:04:54.706097: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:04:58.635507: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_vis_decoder.py:85: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckB = torch.load(f"{srcB}/head.pt")
+[data] spatial_cot_v2[test] 2000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded filhey are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckB = torch.load(f"{srcB}/head.pt")
+[data] spatial_cot_v2[test] 2000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded fil  ckB = torch.load(f"{srcB}/head.pt")
+[data] spatial_cot_v2[test] 2000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded filD:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded fil current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded filee https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded fil`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+ed by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+e. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_test2000]
+  d = torch.load(f)
+[data] CLIP features cache hit [spatial2_test2000]
+[data] CLIP features cache hit [spatial2_test2000]
+[data] track filter 'imagine': 1409 items
+[data] track filter 'imagine': 1409 items
+saved visual imagination figure -> imagine_out/vis_decoder_test.png
+[data] spatial_cot_v2[test_ood] 2000 items
+[data] CLIP features cache hit [spatial2_test_ood2000]
+[data] track filter 'imagine': 2000 items
+saved visual imagination figure -> imagine_out/vis_decoder_test_ood.png
+
+VIS DECODER OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT>
+
+
+
+
+python experiments\track2_advanced\imagine_step8_walk_conv7.py --grid 7 --n_train 5000 --epochs 6
+
+========================================================================
+WC-1: load grid_walk step images + frozen Grid-7 walkfinal reader
+========================================================================
+[data] spatial_cot_v2[train] 40000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [walksteps_train5000]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.loaWC-1: load grid_walk step images + frozen Grid-7 walkfinal reader
+========================================================================
+[data] spatial_cot_v2[train] 40000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [walksteps_train5000]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.loaD:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [walksteps_train5000]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.loaed by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [walksteps_train5000]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.loa[data] CLIP features cache hit [walksteps_train5000]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.loa2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.loa2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weigherrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't had` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't hats_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+ve full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+StartHead + ConvStepUpdater params: 17.1M
+
+========================================================================
+WC-2: train StartHead + ConvStepUpdater (per-step CLIP + anti-collapse + final answer CE/KD)
+========================================================================
+ep 1/6 (p_tf=0.80): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:15<00:00,  2.16s/it, acc=1.00, feat=0.085] 
+ep 2/6 (p_tf=0.64): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:15<00:00,  2.16s/it, acc=1.00, feat=0.231] 
+ep 3/6 (p_tf=0.48): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:44<00:00,  2.26s/it, acc=1.00, feat=0.177] 
+ep 4/6 (p_tf=0.32): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:35<00:00,  2.23s/it, acc=0.88, feat=0.119] 
+ep 5/6 (p_tf=0.16): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:35<00:00,  2.23s/it, acc=0.88, feat=0.256]
+ep 6/6 (p_tf=0.00): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:07<00:00,  2.14s/it, acc=0.75, feat=0.256]
+
+========================================================================
+WC-3: evaluate 2D-Conv multi-step grid_walk on test
+========================================================================
+[data] spatial_cot_v2[test] 3000 items
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [walksteps_test560]: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 88/88 [00:45<00:00,  1.94it/s]
+
+=== test grid_walk (2D-Conv Grid 7) (n=560; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 95.7%   CE=0.1506
+  own_chain     acc= 90.2%   CE=0.2888
+  own_shuffled  acc= 90.5%   CE=0.3143
+  const         acc= 90.0%   CE=0.3126
+  own_chain vs blank       (const - own_chain)         CE +0.0238 [+0.0015,+0.0492] | acc +0.18 [-1.25,+1.61] pts -> SUPPORTED
+  own_chain example-spec   (shuf - own_chain)          CE +0.0256 [-0.0064,+0.0581] | acc -0.36 [-2.14,+1.43] pts -> not distinguishable from 0
+  oracle_final vs blank    (const - oracle_final)      CE +0.1620 [+0.0811,+0.2476] | acc +5.71 [+3.57,+8.04] pts -> SUPPORTED
+
+========================================================================
+WC-3: evaluate 2D-Conv multi-step grid_walk on test_ood
+========================================================================
+[data] spatial_cot_v2[test_ood] 2000 items
+CLIP features [walksteps_test_ood488]: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 170/170 [01:28<00:00,  1.91it/s] 
+
+=== test_ood grid_walk (2D-Conv Grid 7) (n=488; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 87.7%   CE=0.5020
+  own_chain     acc= 79.1%   CE=0.4921
+  own_shuffled  acc= 79.5%   CE=0.5062
+  const         acc= 78.9%   CE=0.5441
+  own_chain vs blank       (const - own_chain)         CE +0.0520 [+0.0172,+0.0895] | acc +0.20 [-2.25,+2.46] pts -> SUPPORTED
+  own_chain example-spec   (shuf - own_chain)          CE +0.0141 [-0.0029,+0.0321] | acc -0.41 [-1.64,+0.82] pts -> not distinguishable from 0
+  oracle_final vs blank    (const - oracle_final)      CE +0.0421 [-0.0765,+0.1520] | acc +8.81 [+5.33,+12.09] pts -> not distinguishable from 0
+saved imagine_ckpt/adv_walkconv_qwen2.5-0.5b_grid7/walkconv.pt
+STEP 8-WALK-CONV7 OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+
+
+
+
+
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> $env:PYTHONPATH = "lib"
+>> python experiments\track2_advanced\imagine_step8_walk_conv7.py --grid 7 --n_train 5000 --epochs 6
+
+========================================================================
+WC-1: load grid_walk step images + frozen Grid-7 walkfinal reader
+========================================================================
+[data] spatial_cot_v2[train] 40000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [walksteps_train5000]
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 02:10:58.679828: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 02:11:01.905642: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-offerrors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_step8_walk_conv7.py:75: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+StartHead + ConvStepUpdater params: 17.1M
+
+========================================================================
+WC-2: train StartHead + ConvStepUpdater (per-step CLIP + anti-collapse + final answer CE/KD)
+========================================================================
+ep 1/6 (p_tf=0.80): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:15<00:00,  2.16s/it, acc=1.00, feat=0.085] 
+ep 2/6 (p_tf=0.64): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:15<00:00,  2.16s/it, acc=1.00, feat=0.231]
+ep 3/6 (p_tf=0.48): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:44<00:00,  2.26s/it, acc=1.00, feat=0.177]
+ep 4/6 (p_tf=0.32):  36%|██████████████████████████████████▏                                                             | 111/312 [04:07<07:09,  2.13s/it, acc=0.75, feat=0.112]
+ep 4/6 (p_tf=0.32): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:35<00:00,  2.23s/it, acc=0.88, feat=0.119] 
+ep 5/6 (p_tf=0.16): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:35<00:00,  2.23s/it, acc=0.88, feat=0.256]
+ep 6/6 (p_tf=0.00): 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 312/312 [11:07<00:00,  2.14s/it, acc=0.75, feat=0.256]
+
+========================================================================
+WC-3: evaluate 2D-Conv multi-step grid_walk on test
+========================================================================
+[data] spatial_cot_v2[test] 3000 items
+[load] CLIP ViT-B/32 (512-d)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP features [walksteps_test560]: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 88/88 [00:45<00:00,  1.94it/s]
+
+=== test grid_walk (2D-Conv Grid 7) (n=560; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 95.7%   CE=0.1506
+  own_chain     acc= 90.2%   CE=0.2888
+  own_shuffled  acc= 90.5%   CE=0.3143
+  const         acc= 90.0%   CE=0.3126
+  own_chain vs blank       (const - own_chain)         CE +0.0238 [+0.0015,+0.0492] | acc +0.18 [-1.25,+1.61] pts -> SUPPORTED
+  own_chain example-spec   (shuf - own_chain)          CE +0.0256 [-0.0064,+0.0581] | acc -0.36 [-2.14,+1.43] pts -> not distinguishable from 0
+  oracle_final vs blank    (const - oracle_final)      CE +0.1620 [+0.0811,+0.2476] | acc +5.71 [+3.57,+8.04] pts -> SUPPORTED
+
+========================================================================
+WC-3: evaluate 2D-Conv multi-step grid_walk on test_ood
+========================================================================
+[data] spatial_cot_v2[test_ood] 2000 items
+CLIP features [walksteps_test_ood488]: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 170/170 [01:28<00:00,  1.91it/s] 
+
+=== test_ood grid_walk (2D-Conv Grid 7) (n=488; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 87.7%   CE=0.5020
+  own_chain     acc= 79.1%   CE=0.4921
+  own_shuffled  acc= 79.5%   CE=0.5062
+  const         acc= 78.9%   CE=0.5441
+  own_chain vs blank       (const - own_chain)         CE +0.0520 [+0.0172,+0.0895] | acc +0.20 [-2.25,+2.46] pts -> SUPPORTED
+  own_chain example-spec   (shuf - own_chain)          CE +0.0141 [-0.0029,+0.0321] | acc -0.41 [-1.64,+0.82] pts -> not distinguishable from 0
+  oracle_final vs blank    (const - oracle_final)      CE +0.0421 [-0.0765,+0.1520] | acc +8.81 [+5.33,+12.09] pts -> not distinguishable from 0
+saved imagine_ckpt/adv_walkconv_qwen2.5-0.5b_grid7/walkconv.pt
+STEP 8-WALK-CONV7 OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 
+ *  History restored 
+
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> $env:PYTHONPATH = "lib;experiments\track2_advanced"
+>> python experiments\track2_advanced\imagine_diag_walk_conv7.py --grid 7
+
+========================================================================
+DIAG-1: load frozen Grid-7 walkfinal reader + trained StartHead & ConvStepUpdater
+========================================================================
+[load] language model Qwen/Qwen2.5-0.5B on cuda
+2026-12-23 22:24:41.413794: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 22:24:47.615061: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[load] d_model=896 layers=24 params=494M
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_diag_walk_conv7.py:23: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckA = torch.load(f"{srcA}/reader.pt")
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\experiments\track2_advanced\imagine_diag_walk_conv7.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckW = torch.load(srcW)
+
+========================================================================
+DIAG-2: causal boundary evaluation on test
+========================================================================
+[data] spatial_cot_v2[test] 3000 items
+D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT\lib\imagine_adv_lib.py:52: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(f)
+[data] CLIP features cache hit [walksteps_test560]
+
+=== BOUNDARY TEST: test (n=560) (n=560; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 95.7%   CE=0.1506
+  true_prev_1step acc= 93.6%   CE=0.2139
+  true_z0_chain acc= 90.4%   CE=0.2970
+  own_chain     acc= 90.2%   CE=0.2888
+  own_shuffled  acc= 90.5%   CE=0.3143
+  const         acc= 90.0%   CE=0.3126
+  1-step works vs blank        (const - 1step)         CE +0.0987 [+0.0290,+0.1724] | acc +3.57 [+1.25,+5.89] pts -> SUPPORTED
+  true_z0_chain vs blank       (const - true_z0)       CE +0.0156 [-0.0242,+0.0579] | acc +0.36 [-1.61,+2.14] pts -> not distinguishable from 0
+  init gap: true_z0 vs own     (own - true_z0)         CE -0.0082 [-0.0431,+0.0266] | acc +0.18 [-1.61,+1.79] pts -> not distinguishable from 0
+  drift gap: 1step vs true_z0  (true_z0 - 1step)       CE +0.0831 [+0.0174,+0.1537] | acc +3.21 [+1.25,+5.36] pts -> SUPPORTED
+
+  -- accuracy by walk length T (oracle_final | 1step | true_z0 | own_chain | const)
+     T= 2 (n=113)    99.1%    99.1%    96.5%    96.5%    97.3%
+     T= 3 (n=114)    96.5%    95.6%    93.9%    93.9%    93.0%
+     T= 4 (n=111)    98.2%    92.8%    93.7%    90.1%    89.2%
+     T= 5 (n=110)    93.6%    90.9%    85.5%    88.2%    88.2%
+     T= 6 (n=112)    91.1%    89.3%    82.1%    82.1%    82.1%
+
+========================================================================
+DIAG-2: causal boundary evaluation on test_ood
+========================================================================
+[data] spatial_cot_v2[test_ood] 2000 items
+[data] CLIP features cache hit [walksteps_test_ood488]
+
+=== BOUNDARY TEST: test_ood (n=488) (n=488; chance: acc=25.0% CE=1.386) ===
+  oracle_final  acc= 87.7%   CE=0.5020
+  true_prev_1step acc= 86.5%   CE=0.4712
+  true_z0_chain acc= 79.3%   CE=0.5504
+  own_chain     acc= 79.1%   CE=0.4921
+  own_shuffled  acc= 79.5%   CE=0.5062
+  const         acc= 78.9%   CE=0.5441
+  1-step works vs blank        (const - 1step)         CE +0.0728 [-0.0213,+0.1653] | acc +7.58 [+4.51,+10.66] pts -> not distinguishable from 0
+  true_z0_chain vs blank       (const - true_z0)       CE -0.0063 [-0.0491,+0.0379] | acc +0.41 [-1.84,+2.66] pts -> not distinguishable from 0
+  init gap: true_z0 vs own     (own - true_z0)         CE -0.0583 [-0.0955,-0.0225] | acc +0.20 [-2.05,+2.46] pts -> OPPOSITE
+  drift gap: 1step vs true_z0  (true_z0 - 1step)       CE +0.0792 [-0.0020,+0.1612] | acc +7.17 [+4.30,+10.04] pts -> not distinguishable from 0
+
+  -- accuracy by walk length T (oracle_final | 1step | true_z0 | own_chain | const)
+     T= 8 (n= 80)    93.8%    90.0%    83.8%    81.2%    83.8%
+     T= 9 (n=103)    93.2%    91.3%    84.5%    83.5%    86.4%
+     T=10 (n= 93)    86.0%    87.1%    75.3%    74.2%    75.3%
+     T=11 (n=103)    82.5%    80.6%    73.8%    76.7%    71.8%
+     T=12 (n=109)    84.4%    84.4%    79.8%    79.8%    78.0%
+
+CONV7 BOUNDARY DIAGNOSTIC OK
+PS D:\MyEverything\PythonProjects\Recent_projects\cnn_analysis\Imagine_Visual_COT> 

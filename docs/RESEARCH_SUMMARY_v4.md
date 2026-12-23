@@ -4,6 +4,54 @@
 
 ## Original PDF: research_plan_new.pdf
 
+
+## Literature Survey: Foundational & Strongly Related Papers
+
+This section surveys the core research papers and benchmarks that motivate and directly compare against this project's **Causally-Enforced Adaptive Multimodal Chain-of-Thought with Latent Visual Imagination**.
+
+### 1. Coconut: Training Large Language Models to Reason in a Continuous Latent Space
+* **Authors / Venue:** Hao et al. (2024 / COLM 2025)
+* **Core Idea:** Introduces *Chain of Continuous Thought* (Coconut), feeding the LLM's last hidden state directly back as the next input embedding instead of decoding discrete text tokens.
+* **Relevance to This Project:** Establishes the foundational feedback loop ($h_{t-1} \to \text{input}_t$) for latent reasoning. However, Coconut operates purely in text-pretrained latent space without visual supervision, CLIP alignment, or explicit visual imagination objectives.
+
+### 2. Latent Visual Reasoning (LVR)
+* **Authors / Venue:** arXiv:2509.24251 (2025)
+* **Core Idea:** Extends continuous latent reasoning to multimodal models by autoregressively generating latent visual tokens inside a vision-language model, refined with Group Relative Policy Optimization (GRPO) and mode-switching between text and visual thought.
+* **Relevance to This Project:** Directly motivates our Stage 3 GRPO plan and gating concept. Crucially, LVR observations about latent token degeneration/collapse across extended sequences motivate our anti-collapse contrastive objective ($z_t \neq z_{t-1}$).
+
+### 3. Mirage: Latent Visual Mental Imagery with Helper-Image Supervision
+* **Authors / Venue:** Yang et al. (CVPR 2026)
+* **Core Idea:** Trains a model to generate latent visual imagery using real helper images as training-time supervision only, while running text-only / image-free mental imagery at inference time.
+* **Relevance to This Project:** Closest match to our **"blank-slate student"** principle (images act only as a training-time teacher in Phase B, never given at test time in Phase C).
+
+### 4. CapImagine: "Imagination Helps Visual Reasoning, But Not Yet in Latent Space"
+* **Authors / Venue:** arXiv:2602.22766 (2026)
+* **Core Idea:** Uses causal mediation analysis and rigorous controls to test whether latent visual tokens actually carry helpful visual semantics during reasoning. Finds that latent tokens often act as weak placeholders rather than true visual simulations.
+* **Relevance to This Project:** Directly mirrors our **Step 8b, 8d, and Phase B/C control findings**. Just as CapImagine cautions against assuming latent tokens carry semantic benefit without causal controls, our `shuffled`, `random_z`, and `const` baselines exposed the **soft-prompt artifact** (Step 8b) and the **Single-Shot Representation Bottleneck** (Phase C on OOD `triangle`).
+
+### 5. Visual CoT: Advancing Multi-Modal Language Models with a Comprehensive Dataset and Benchmark
+* **Authors / Venue:** Shao et al. (2024)
+* **Core Idea:** A ~438k-example dataset pairing visual questions with bounding-box annotations and step-by-step multimodal reasoning traces.
+* **Relevance to This Project:** Listed as Stage 2 in `research_plan_new.pdf`. Skipped in our local runs due to its ~143 GB image footprint on consumer hardware (RTX 3050 6 GB).
+
+### 6. ScienceQA: Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering
+* **Authors / Venue:** Lu et al. (NeurIPS 2022)
+* **Core Idea:** Standard benchmark containing science questions with optional images, hints, and chain-of-thought explanations.
+* **Relevance to This Project:** Used in Steps 6–8d and early Phase A runs. Our diagnostic script (`imagine_diagnose_data.py`) confirmed a major limitation: ~65% of validation items carry hints (~50% long hints >= 80 chars) and 14% leak the gold answer string in text, making it a poor test bed for isolating visual imagination.
+
+### Synthesis Comparison Table
+
+| Dimension | Coconut | LVR | Mirage | CapImagine | **This Project (Spatial v2 Adv. Track)** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Latent Space** | LLM hidden state | VLM latent visual tokens | Latent imagery tokens | Latent visual tokens | **CLIP 3x3 patch tokens (9 x 768-d)** |
+| **Test-Time Image** | None (text-only) | Optional / multimodal | None (helper-image teacher) | Controlled ablation | **None (`own` blank-slate student)** |
+| **Supervision** | Continuous CoT | Visual + GRPO | Helper images | Causal mediation | **Feature + InfoNCE + Answer CE + KD** |
+| **Causal Controls** | Standard accuracy | Baselines | Ablations | Strict causal mediation | **`oracle`, `wrong`, `const`, `own_shuffled`, `random_z`** |
+| **Leak Audit** | Not applicable | Not central | Not central | Diagnostic focus | **Automated attacker audit (`imagine_audit_data.py`, 0/8 flagged on v2)** |
+
+---
+
+
 ## Table of contents
 
 1. [What this project is, in 60 seconds](#1-what-this-project-is-in-60-seconds)
